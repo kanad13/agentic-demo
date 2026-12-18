@@ -13,11 +13,9 @@ A harness-agnostic demo kit for mixed enterprise audiences—business stakeholde
 
 ## Start Here
 
-- **Present the enterprise story (for everyone):** [020-playbook/010-business-overview.md](020-playbook/010-business-overview.md)
-- **Go under the hood (for DE & FE teams):** [020-playbook/020-technical-architecture.md](020-playbook/020-technical-architecture.md)
-- **Copy the live demo prompt:** [020-playbook/030-live-prompt.md](020-playbook/030-live-prompt.md)
-- **Follow the presenter runbook:** [020-playbook/040-presenter-runbook.md](020-playbook/040-presenter-runbook.md)
-- **Review internal design criteria:** [020-playbook/050-design-objective.md](020-playbook/050-design-objective.md)
+- **Present the unified guide (mixed business & engineering):** [020-playbook/010-agentic-workflow-guide.md](020-playbook/010-agentic-workflow-guide.md)
+- **Copy the live demo prompt:** [020-playbook/020-live-prompt.md](020-playbook/020-live-prompt.md)
+- **Follow the presenter runbook:** [020-playbook/030-presenter-runbook.md](020-playbook/030-presenter-runbook.md)
 - **Check active plan and decisions:** [010-docs/010-plan.md](010-docs/010-plan.md) and [010-docs/020-decisions.md](010-docs/020-decisions.md)
 - **Run verification suite:** [090-tests/README.md](090-tests/README.md)
 
@@ -26,7 +24,7 @@ A harness-agnostic demo kit for mixed enterprise audiences—business stakeholde
 | Path | Purpose |
 | :--- | :--- |
 | [010-docs/](010-docs/README.md) | Repository plan and active architectural decisions. |
-| [020-playbook/](020-playbook/README.md) | Demo objective, live prompt, and presenter runbook. |
+| [020-playbook/](020-playbook/README.md) | Unified audience workflow guide, live prompt, and presenter runbook. |
 | [030-template/](030-template/README.md) | Source template for the standalone `demo-repo/` workspace. |
 | [040-scripts/](040-scripts/README.md) | Scripts to materialize, reset, and grade `demo-repo/`. |
 | `050-`–`080-` | Reserved for future domain folders. |

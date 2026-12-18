@@ -2,20 +2,18 @@
 
 ## Purpose
 
-Contains the two screen-shareable audience guides (business story and engineering architecture), the harness-agnostic live prompt, the presenter switch-back runbook, and the internal design objective.
+Contains the unified audience walkthrough guide, the harness-agnostic live prompt, and the backstage presenter runbook for running the mixed-audience agentic AI demo.
 
 ## Start Here
 
-Open [010-business-overview.md](010-business-overview.md) for the whole room first, step into [020-technical-architecture.md](020-technical-architecture.md) for engineers, run [030-live-prompt.md](030-live-prompt.md), and pace the session with [040-presenter-runbook.md](040-presenter-runbook.md).
+Open [010-agentic-workflow-guide.md](010-agentic-workflow-guide.md) for the room, paste [020-live-prompt.md](020-live-prompt.md) into a fresh agent session on `demo-repo/`, and pace the live session with [030-presenter-runbook.md](030-presenter-runbook.md).
 
 ## Contents
 
 - [AGENTS.md](AGENTS.md) — Scope guard and authoring rules for playbook documents.
-- [010-business-overview.md](010-business-overview.md) — Jargon-free enterprise story with 5 verified Mermaid diagrams for leadership, product, operations, and engineers.
-- [020-technical-architecture.md](020-technical-architecture.md) — Engineering deep dive with 7 verified Mermaid diagrams covering subagent spawning, orchestration sequence, Git worktrees, verification gates, and context engineering.
-- [030-live-prompt.md](030-live-prompt.md) — Ready-to-paste, harness-agnostic prompt for the live demo session.
-- [040-presenter-runbook.md](040-presenter-runbook.md) — Launch-first switch-back choreography across business slides, engineering diagrams, harness logs, Git worktrees, and live dashboards.
-- [050-design-objective.md](050-design-objective.md) — Internal rationale, role skepticism table, pre-scaffolding trade-offs, and dry-run acceptance criteria.
+- [010-agentic-workflow-guide.md](010-agentic-workflow-guide.md) — Unified progressive-depth walkthrough with 7 verified Mermaid diagrams covering enterprise context, sample repo realism, subagent orchestration, Git worktrees, verification gates, and governance.
+- [020-live-prompt.md](020-live-prompt.md) — Ready-to-paste, harness-agnostic prompt for the live demo session.
+- [030-presenter-runbook.md](030-presenter-runbook.md) — Backstage pre-flight setup, launch-first switch-back choreography, audience pacing tracks, Q&A cheat sheet, dry-run criteria, and recovery steps.
 
 ## Navigation
 
