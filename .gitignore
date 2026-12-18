@@ -1,0 +1,18 @@
+# Materialized standalone demo repository (built by 040-scripts/materialize_demo_repo.sh)
+demo-repo/
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node dependencies and builds
+node_modules/
+dist/
+*.tsbuildinfo
+
+# OS and editor residue
+.DS_Store
+*.log
+.env
