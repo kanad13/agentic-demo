@@ -14,8 +14,8 @@ Then act as the orchestrator and coordinate four specialized subagents in two ph
 ### Phase 1 — Data Engineering Subagent (Sequential, must finish first)
 Spawn 1 Data Engineering subagent working on branch `feat/clean-data`:
 1. Profile `data/raw/` (`orders.csv`, `customers.csv`, `products.json`) to discover all data quality issues (formats, duplicates, currencies, invalid values, casing, orphaned references, outliers).
-2. Implement a deterministic Python `pandas` cleaning pipeline in `pipeline/clean_data.py` that follows every business rule in `docs/domain-notes.md` without modifying `data/raw/`.
-3. Write automated verification tests in `pipeline/test_clean_data.py` and run them with `.venv/bin/pytest` until all tests pass.
+2. Implement a concise, deterministic Python `pandas` cleaning pipeline in `pipeline/clean_data.py` following `docs/domain-notes.md` (including its exact 6 `repairs_by_type` counters and field names) without modifying `data/raw/`.
+3. Write a concise, high-signal `pytest` suite (8–12 focused tests) in `pipeline/test_clean_data.py` covering core cleaning rules, all 5 quarantine rules, raw immutability, and the accounting identity, then run `.venv/bin/pytest` until all tests pass.
 4. Run `.venv/bin/python pipeline/clean_data.py` to generate:
    - Cleaned JSON files in `web/public/data/` (`orders_clean.json`, `customers_clean.json`, `products_clean.json`, `quarantine.json`, `audit_summary.json`)
    - Matching TypeScript interfaces in `web/src/types/dataContract.ts`
@@ -32,11 +32,11 @@ Create three isolated Git worktrees branched from `main` using `./scripts/create
 Launch 3 Frontend subagents **in parallel**—one per worktree—each strictly following `docs/ui-spec.md`, reusing the shared components in `web/src/components/ui/`, and typing all fetched JSON against `web/src/types/dataContract.ts`:
 
 1. **FE-1 (`feat/ui-quality`) — Data Quality & Cleansing Audit Dashboard:**
-   Show raw vs. cleaned vs. quarantined row counts, a visual breakdown of defects caught by rule, currency/date normalization impact, and an interactive searchable/filterable quarantine log showing original bad values and rejection reasons.
+   Show raw vs. cleaned vs. quarantined row counts, a visual breakdown of defects caught by rule, auto-repairs applied, and an interactive searchable/filterable quarantine log showing original bad values and rejection reasons.
 2. **FE-2 (`feat/ui-executive`) — Executive Revenue & Growth Dashboard:**
-   Show total net revenue (USD), order volume, average order value, return rate, monthly revenue trend, revenue by region and category, and interactive region/date filters that update all KPIs and charts live.
+   Show total net revenue (USD), order volume, average order value, return rate, monthly revenue trend, revenue by region and category, and live filters across region, channel, segment, and month range that update all KPIs and charts.
 3. **FE-3 (`feat/ui-operations`) — Operations, Customer & Product Explorer:**
-   Show product category margin/revenue performance, customer segment breakdown, top products and top customers tables with search/sort, and return-rate / discount-anomaly insights by category.
+   Show product category margin/revenue performance, return rate by category, high-discount (`20%+`) and margin-impact insights, and sortable/searchable top products and top customers tables.
 
 Each FE subagent must keep its implementation concise (prefer building directly in `web/src/App.tsx` plus at most one helper module, reusing `web/src/components/ui/`), run `npm --prefix web run typecheck` and `npm --prefix web run build` inside its own worktree, fix any errors, and commit its changes to its branch. Do NOT launch long-running dev servers inside the subagents.
 

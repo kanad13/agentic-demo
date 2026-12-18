@@ -2,18 +2,19 @@
 
 ## Purpose
 
-Contains the demo objective, harness-agnostic live prompt, and presenter runbook for running the 1-DE + 3-FE multi-agent showcase.
+Contains the screen-shareable audience overview, harness-agnostic live prompt, presenter switch-back runbook, and internal design objective for the 1-DE + 3-FE multi-agent showcase.
 
 ## Start Here
 
-Read [010-objective.md](010-objective.md) to align on the message, then copy [020-live-prompt.md](020-live-prompt.md) and follow [030-presenter-runbook.md](030-presenter-runbook.md) during the session.
+Present [010-audience-overview.md](010-audience-overview.md) to the room while running [020-live-prompt.md](020-live-prompt.md) following the choreography in [030-presenter-runbook.md](030-presenter-runbook.md).
 
 ## Contents
 
 - [AGENTS.md](AGENTS.md) — Scope guard and authoring rules for playbook documents.
-- [010-objective.md](010-objective.md) — What the demo proves, why each role cares, and how the multi-agent architecture works.
+- [010-audience-overview.md](010-audience-overview.md) — Screen-shareable visual overview with verified Mermaid diagrams covering subagent spawning, orchestration sequence, Git worktrees, verification gates, and context engineering.
 - [020-live-prompt.md](020-live-prompt.md) — Ready-to-paste, harness-agnostic prompt for the live demo session.
-- [030-presenter-runbook.md](030-presenter-runbook.md) — Minute-by-minute facilitation guide, talking points, and recovery steps.
+- [030-presenter-runbook.md](030-presenter-runbook.md) — Launch-first switch-back choreography, talking points, Q&A answers, and recovery steps.
+- [040-design-objective.md](040-design-objective.md) — Internal rationale, skepticism table, pre-scaffolding trade-offs, and dry-run acceptance criteria.
 
 ## Navigation
 

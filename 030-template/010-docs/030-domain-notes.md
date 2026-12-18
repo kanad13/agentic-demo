@@ -73,17 +73,29 @@ Quarantine an order row (after deduplication) if **any** rule fails, recording `
 
 ## 4. Required Output Artifacts & Accounting Identity
 
-1. `web/public/data/orders_clean.json` — Array of cleaned, enriched order objects.
-2. `web/public/data/customers_clean.json` — Array of cleaned customer objects.
-3. `web/public/data/products_clean.json` — Array of cleaned product objects.
-4. `web/public/data/quarantine.json` — Array of quarantined order records (`order_id`, `reason_code`, `reason_detail`, `raw_record`).
-5. `web/public/data/audit_summary.json` — Structured summary object containing:
+Keep the pipeline concise and deterministic. Emit exact fields matching these shapes:
+
+1. `web/public/data/orders_clean.json` — Array of `CleanOrder`:
+   `order_id`, `order_date`, `order_month`, `customer_id`, `product_id`, `product_name`, `category`, `region`, `segment`, `channel`, `status`, `is_return`, `quantity`, `unit_price_usd`, `unit_cost_usd`, `discount_pct`, `gross_revenue_usd`, `net_revenue_usd`, `gross_margin_usd`.
+2. `web/public/data/customers_clean.json` — Array of `CleanCustomer`:
+   `customer_id`, `full_name`, `email` (`string | null`), `region`, `segment`, `signup_date`.
+3. `web/public/data/products_clean.json` — Array of `CleanProduct`:
+   `product_id`, `name`, `category`, `unit_price_usd`, `unit_cost_usd`, `margin_pct`.
+4. `web/public/data/quarantine.json` — Array of `QuarantinedOrder`:
+   `order_id`, `reason_code`, `reason_detail`, `raw_record`.
+5. `web/public/data/audit_summary.json` — `AuditSummary` containing:
    - `generated_at` (ISO timestamp)
    - `orders`: `{ raw_count, duplicates_removed, quarantined_count, clean_count, returned_count }`
    - `customers`: `{ raw_count, duplicates_removed, clean_count, nulled_invalid_emails }`
    - `products`: `{ raw_count, duplicates_removed, clean_count, imputed_product_costs }`
-   - `repairs_by_type`: Array of `{ rule, label, count, entity }` (covering date normalizations, FX conversions, region/category normalizations, return normalizations, imputed costs, nulled emails, duplicates removed)
-   - `quarantine_by_reason`: Array of `{ reason_code, label, count }`
+   - `repairs_by_type`: Exactly **6 high-signal repair entries** (`{ rule, label, count, entity }`):
+     1. `order_dates_normalized` (orders: non-ISO order dates converted to ISO)
+     2. `fx_converted_to_usd` (orders: non-USD orders converted via FX rates)
+     3. `return_quantities_normalized` (orders: negative return quantities converted to positive)
+     4. `regions_and_categories_normalized` (customers/products: non-canonical region, segment, or category labels mapped)
+     5. `nulled_invalid_emails` (customers: missing or malformed emails set to `null`)
+     6. `imputed_product_costs` (products: missing unit costs imputed at 55% of price)
+   - `quarantine_by_reason`: Array of `{ reason_code, label, count }` (one entry per quarantine rule)
    - `fx_rates_applied`: `{ USD: 1.0, EUR: 1.08, GBP: 1.27, CAD: 0.74 }`
 6. `web/src/types/dataContract.ts` — Exported TypeScript interfaces matching all five JSON files (`CleanOrder`, `CleanCustomer`, `CleanProduct`, `QuarantinedOrder`, `AuditSummary`, `RepairMetric`, `QuarantineReasonMetric`).
 

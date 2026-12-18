@@ -18,7 +18,7 @@ Read `docs/domain-notes.md` before writing data pipeline code and `docs/ui-spec.
   - `audit_summary.json`
 - Emit matching TypeScript interfaces into `web/src/types/dataContract.ts` so every frontend dashboard compiles strictly against the pipeline output.
 - Enforce full row accounting: `raw_orders_count == clean_orders_count + exact_duplicates_removed + quarantined_orders_count`.
-- Write `pytest` tests in `pipeline/test_clean_data.py` covering every cleaning rule, quarantine rule, schema field, and accounting invariant. Run `.venv/bin/pytest` and confirm zero failures before committing.
+- Write a concise, high-signal `pytest` suite (8–12 focused tests) in `pipeline/test_clean_data.py` covering core cleaning rules, all 5 quarantine reasons, schema fields, raw immutability, and the accounting identity. Run `.venv/bin/pytest` and confirm zero failures before committing.
 
 ### 3. Frontend & Git Worktree Standards (`web/` and `.worktrees/`)
 - Create each parallel frontend worktree with `./scripts/create_worktree.sh <worktree-name> <branch-name>` after `feat/clean-data` merges into `main`. The helper symlinks `web/node_modules` automatically so builds start in seconds.

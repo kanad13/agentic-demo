@@ -13,9 +13,10 @@ A harness-agnostic demo kit that shows data engineers and frontend developers ho
 
 ## Start Here
 
-- **Understand the demo design:** [020-playbook/010-objective.md](020-playbook/010-objective.md)
+- **Present to your team (Mermaid diagrams):** [020-playbook/010-audience-overview.md](020-playbook/010-audience-overview.md)
 - **Copy the live demo prompt:** [020-playbook/020-live-prompt.md](020-playbook/020-live-prompt.md)
-- **Run the presenter checklist:** [020-playbook/030-presenter-runbook.md](020-playbook/030-presenter-runbook.md)
+- **Follow the presenter runbook:** [020-playbook/030-presenter-runbook.md](020-playbook/030-presenter-runbook.md)
+- **Review internal design criteria:** [020-playbook/040-design-objective.md](020-playbook/040-design-objective.md)
 - **Check active plan and decisions:** [010-docs/010-plan.md](010-docs/010-plan.md) and [010-docs/020-decisions.md](010-docs/020-decisions.md)
 - **Run verification suite:** [090-tests/README.md](090-tests/README.md)
 

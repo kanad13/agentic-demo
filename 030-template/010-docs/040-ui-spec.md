@@ -55,7 +55,7 @@ Import pre-built components from `src/components/ui/`:
 
 ### FE-2 (`feat/ui-executive`) — Executive Revenue & Growth
 - **Data loaded:** `orders_clean.json`, `audit_summary.json`.
-- **FilterBar:** Region dropdown (`All Regions` + 4 regions), Channel dropdown (`All Channels` + 3 channels), Segment dropdown (`All Segments` + 3 segments), plus Reset button. All KPIs and charts react live to filters.
+- **FilterBar:** Region dropdown (`All Regions` + 4 regions), Channel dropdown (`All Channels` + 3 channels), Segment dropdown (`All Segments` + 3 segments), optional start/end month selector, plus Reset button. All KPIs and charts react live to filters.
 - **4 KPI Cards:** Net Revenue USD (`primary`), Clean Orders (`neutral`), Average Order Value (`success`), Return Rate (`warning` or `danger`).
 - **Row 1 Charts:**
   - *Left:* Area/Line Chart — **Monthly Net Revenue Trend (USD)** by `order_month`.
@@ -72,4 +72,4 @@ Import pre-built components from `src/components/ui/`:
   - *Left:* Composed/Grouped Bar Chart — **Category Revenue vs. Gross Margin (USD)**.
   - *Right:* Bar Chart — **Return Rate (%) by Product Category**.
 - **Row 2 Detail:**
-  - Tabbed or side-by-side **Top Products Table** (Product, Category, Units Sold, Net Revenue, Gross Margin, Margin %) and **Top Customers Table** (Customer, Region, Segment, Orders, Net Spend, Return Count) with search and sorting.
+  - Tabbed or side-by-side **Top Products Table** (Product, Category, Units Sold, Net Revenue, Gross Margin, Margin %) and **Top Customers Table** (Customer, Region, Segment, Orders, Net Spend, Return Count) with search and sorting, plus a concise high-discount (`20%+` discount tier) and return-rate insight callout by category.
