@@ -15,7 +15,7 @@ Then act as the orchestrator and coordinate four specialized subagents in two ph
 Spawn 1 Data Engineering subagent working on branch `feat/clean-data`:
 1. Profile `data/raw/` (`orders.csv`, `customers.csv`, `products.json`) to discover all data quality issues (formats, duplicates, currencies, invalid values, casing, orphaned references, outliers).
 2. Implement a concise, deterministic Python `pandas` cleaning pipeline in `pipeline/clean_data.py` following `docs/domain-notes.md` (including its exact 6 `repairs_by_type` counters and field names) without modifying `data/raw/`.
-3. Write a concise, high-signal `pytest` suite (8–12 focused tests) in `pipeline/test_clean_data.py` covering core cleaning rules, all 5 quarantine rules, raw immutability, and the accounting identity, then run `.venv/bin/pytest` until all tests pass.
+3. Write a focused `pytest` suite (8–12 tests) in `pipeline/test_clean_data.py` covering core cleaning rules, all 5 quarantine rules, raw immutability, and the accounting identity, then run `.venv/bin/pytest` until all tests pass.
 4. Run `.venv/bin/python pipeline/clean_data.py` to generate:
    - Cleaned JSON files in `web/public/data/` (`orders_clean.json`, `customers_clean.json`, `products_clean.json`, `quarantine.json`, `audit_summary.json`)
    - Matching TypeScript interfaces in `web/src/types/dataContract.ts`

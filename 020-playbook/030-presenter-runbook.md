@@ -1,16 +1,16 @@
 # Presenter Runbook (Launch First, Mixed Audience, Zero Dead Air)
 
-Run the live prompt before walking through the guide so agents execute in the background while you explain the what, how, and why from one unified document.
+Run the live prompt before walking through the guide so agents execute in the background while you explain the what, how, and why from the walkthrough guide.
 
 ## 1. Pre-Flight Setup (2 Minutes Before the Meeting)
 
-Prepare a clean workspace and three screen-share windows so you never juggle multiple slide tabs during the live session.
+Prepare a clean workspace and three screen-share windows before starting the live session.
 
 - **Reset the demo workspace:**
   - Run `./040-scripts/reset_demo_repo.sh` to restore `demo-repo/` to its clean `demo-start` baseline.
 - **Arrange three screen-share windows:**
   - Open `demo-repo/` in Window A (Agent Harness) as a fresh chat with [020-live-prompt.md](020-live-prompt.md) copied to your clipboard.
-  - Open [010-agentic-workflow-guide.md](010-agentic-workflow-guide.md) in Window B (Rendered Markdown Preview) as a single tab scrolled to the top.
+  - Open [010-agentic-workflow-guide.md](010-agentic-workflow-guide.md) in Window B (Rendered Markdown Preview) scrolled to the top.
   - Open `demo-repo/` in Window C (Code Editor, Terminal, and Browser) with the file tree, Git graph, and a terminal ready for `git worktree list` and `git log --all --oneline --graph`.
 - **Select model speed for the 3–5 minute target:**
   - Choose a fast or balanced model tier (for example, Flash or medium reasoning) for subagents so Phase 1 finishes in ~2–3 minutes and Phase 2 finishes in ~1.5–2 minutes.
@@ -21,7 +21,7 @@ Start execution in **Window A** immediately, then scroll steadily down **Window 
 
 | Time | Active Screen | Guide Section | What to Show and Explain (What / How / Why) |
 | :--- | :--- | :--- | :--- |
-| **0:00–0:40** | **Window C → Window A** (Editor → Harness) | Orientation | Flash `demo-repo/` structure (`data/raw/orders.csv`, `AGENTS.md`, `docs/domain-notes.md`, `web/src/components/ui/`) to anchor *"this looks just like your real repo."* Switch to **Window A**, paste [020-live-prompt.md](020-live-prompt.md), and show the orchestrator reading standards and launching Phase 1. |
+| **0:00–0:40** | **Window C → Window A** (Editor → Harness) | Orientation | Flash `demo-repo/` structure (`data/raw/orders.csv`, `AGENTS.md`, `docs/domain-notes.md`, `web/src/components/ui/`) to show how the sample workspace mirrors a typical enterprise repository. Switch to **Window A**, paste [020-live-prompt.md](020-live-prompt.md), and show the orchestrator reading standards and launching Phase 1. |
 | **0:40–1:45** | **Window B** (`010-agentic-workflow-guide.md`) | Orientation + Section 1 | Explain **What** changes from single-turn chat and manual handoffs, **Why** one dataset needs three stakeholder views, and **Why** pre-existing repo rules and shared UI components make AI reliable. |
 | **1:45–2:30** | **Window B → Window A** | Section 2 → DE Logs | Walk through **Orchestration, Subagents, and Typed Contracts** (why Phase 1 locks the data contract on `main` first). Switch to **Window A** as DE passes `.venv/bin/pytest`, proves `1,302 = 1,200 + 28 + 74`, and merges `feat/clean-data` onto `main`. |
 | **2:30–3:20** | **Window A → Window B → Window C** | Section 3 → Worktrees | Watch the orchestrator create three worktrees and spawn **3 FE subagents in parallel** in **Window A**. Switch to **Window B** (**Section 3: Why Git Worktrees**) to give the separate-desks analogy and checkout-collision explanation. Switch to **Window C** to reveal `.worktrees/ui-*` and run `git worktree list`. |
@@ -59,7 +59,7 @@ Confirm all five conditions hold within 3–5 minutes during any pre-session reh
 - **Data cleansing and immutability:**
   - The DE subagent detects and resolves all 10 seeded defect classes in `data/raw/`, leaves raw files untouched, and passes `.venv/bin/pytest`.
 - **Contract handoff before fan-out:**
-  - Clean JSON outputs, `audit_summary.json` (with 6 concise repair counters), `quarantine.json`, and `web/src/types/dataContract.ts` merge onto `main` before FE worktrees branch.
+  - Clean JSON outputs, `audit_summary.json` (with 6 repair counters), `quarantine.json`, and `web/src/types/dataContract.ts` merge onto `main` before FE worktrees branch.
 - **Parallel build verification:**
   - Three FE subagents commit passing (`tsc` and `vite build`) dashboards on three distinct branches (`feat/ui-quality`, `feat/ui-executive`, `feat/ui-operations`).
 - **Simultaneous live runtime:**

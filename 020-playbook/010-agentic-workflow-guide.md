@@ -72,7 +72,7 @@ Most enterprise teams struggle with the same post-migration bottleneck: raw busi
 | :--- | :--- | :--- |
 | **Raw upstream inputs** | Read-only legacy exports (`orders.csv`, `customers.csv`, `products.json`) | Preserves original evidence so automated jobs never corrupt source files |
 | **Team rules and domain specs** | Standing repo instructions (`AGENTS.md`) and business cleaning rules (`docs/domain-notes.md`) | Gives every human and AI contributor the exact same currency rates and validation rules |
-| **Visual design kit** | UI specification (`docs/ui-spec.md`) and shared components (`DashboardShell`, `KpiCard`, `ChartCard`, `DataTable`, `FilterBar`) | Keeps independent dashboards looking like one unified product suite |
+| **Visual design kit** | UI specification (`docs/ui-spec.md`) and shared components (`DashboardShell`, `KpiCard`, `ChartCard`, `DataTable`, `FilterBar`) | Keeps independent dashboards visually consistent as one product suite |
 | **Ready environments and helpers** | Pre-installed local runtimes and workspace helper scripts | Removes setup drift and keeps parallel execution fast and repeatable |
 
 **Diagram: Pre-existing repository context turns raw migration exports into verified delivery across three role-specific views.**
@@ -120,7 +120,7 @@ Stuffing every data-cleaning rule and three separate user interfaces into one lo
   - In Phase 2 (Parallel Frontend Fan-Out), the orchestrator launches FE-1, FE-2, and FE-3 concurrently from that exact commit so every app compiles against one schema.
   - In Phase 3 (Verification and Live Launch), the orchestrator starts three Vite servers on ports `5174`, `5175`, and `5176` and confirms HTTP 200 readiness.
 - **Why context engineering keeps parallel outputs cohesive:**
-  - Three independent frontend agents never chat with each other, yet every dashboard reconciles to the penny and shares identical visual polish.
+  - Three independent frontend agents never chat with each other, yet every dashboard reconciles to the penny and shares the same layout, typography, and colors.
   - Standing docs (`AGENTS.md`, `docs/domain-notes.md`, `docs/ui-spec.md`) enforce shared business and visual rules across every subagent.
   - The committed data contract (`web/src/types/dataContract.ts`) locks every dashboard onto identical field names and metrics.
   - Shared UI primitives in `web/src/components/ui/` let each subagent spend its runtime on domain visualizations and interactivity.

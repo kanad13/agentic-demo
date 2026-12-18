@@ -88,7 +88,7 @@ Keep the pipeline concise and deterministic. Emit exact fields matching these sh
    - `orders`: `{ raw_count, duplicates_removed, quarantined_count, clean_count, returned_count }`
    - `customers`: `{ raw_count, duplicates_removed, clean_count, nulled_invalid_emails }`
    - `products`: `{ raw_count, duplicates_removed, clean_count, imputed_product_costs }`
-   - `repairs_by_type`: Exactly **6 high-signal repair entries** (`{ rule, label, count, entity }`):
+   - `repairs_by_type`: Exactly **6 repair entries** (`{ rule, label, count, entity }`):
      1. `order_dates_normalized` (orders: non-ISO order dates converted to ISO)
      2. `fx_converted_to_usd` (orders: non-USD orders converted via FX rates)
      3. `return_quantities_normalized` (orders: negative return quantities converted to positive)

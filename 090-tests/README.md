@@ -37,7 +37,7 @@ demo-repo/.venv/bin/python 090-tests/grade_de_output.py demo-repo
 
 ## Manual Verification Gates
 
-1. **Two-click cold-start navigation check:** Starting only from root [../README.md](../README.md), verify a fresh reader can reach context/decisions ([../010-docs/020-decisions.md](../010-docs/020-decisions.md)), the unified workflow guide ([../020-playbook/010-agentic-workflow-guide.md](../020-playbook/010-agentic-workflow-guide.md)), the live prompt ([../020-playbook/020-live-prompt.md](../020-playbook/020-live-prompt.md)), and this verification guide in at most two clicks.
+1. **Two-click cold-start navigation check:** Starting only from root [../README.md](../README.md), verify a fresh reader can reach context/decisions ([../010-docs/020-decisions.md](../010-docs/020-decisions.md)), the workflow guide ([../020-playbook/010-agentic-workflow-guide.md](../020-playbook/010-agentic-workflow-guide.md)), the live prompt ([../020-playbook/020-live-prompt.md](../020-playbook/020-live-prompt.md)), and this verification guide in at most two clicks.
 2. **Non-deterministic multi-agent dry-run rubric:** Because LLM agent runs vary across executions, run the full prompt end-to-end on a freshly reset `demo-repo/`, inspect actual browser screenshots and console logs on all three ports (`5174`, `5175`, `5176`), verify visual cohesion across the three dashboards, and confirm wall-clock time fits the 3–5 minute budget.
 
 ## Navigation

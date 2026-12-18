@@ -8,7 +8,7 @@ teardown so demo changes cannot silently break live presenter runs.
 Verifies:
 1. Project-scaffolding invariants (numbering, paired README.md + AGENTS.md, portable relative links).
 2. Harness-agnostic purity inside `030-template/` and `020-playbook/020-live-prompt.md`.
-3. Unified audience-guide purity (no internal governance IDs anywhere; no low-level CLI jargon in Orientation/Section 1; Mermaid diagram coverage across all sections).
+3. Audience-guide purity (no internal governance IDs anywhere; no low-level CLI jargon in Orientation/Section 1; Mermaid diagram coverage across all sections).
 4. Actual presence of all 10 seeded dirty-data defect classes in raw CSV/JSON outputs.
 5. Materialized `demo-repo/` health (standalone Git repo, demo-start tag, Python venv, Node build).
 6. End-to-end worktree creation, node_modules symlink, and `reset_demo_repo.sh` cleanup lifecycle.
@@ -125,29 +125,29 @@ def test_no_harness_lockin_or_outer_leaks_in_template() -> None:
             assert token.lower() not in lower, f"Found forbidden token '{token}' in {path.relative_to(OUTER_ROOT)}"
 
 
-def test_audience_guide_progressive_purity_and_diagrams() -> None:
-    """Enforce internal-leak purity, jargon-free opening layers, and diagram coverage.
+def test_audience_guide_purity_and_diagrams() -> None:
+    """Enforce internal-leak purity, jargon-free opening sections, and diagram coverage.
 
     Screen-shareable narrative must stay free of outer-repo governance tokens, keep
-    Orientation + Section 1 accessible to non-technical stakeholders before technical
+    Orientation and Section 1 accessible to non-technical stakeholders before technical
     sections begin at `## 2.`, and preserve Mermaid visual coverage across sections.
     """
     guide = OUTER_ROOT / "020-playbook" / "010-agentic-workflow-guide.md"
     assert guide.is_file()
     text = guide.read_text(encoding="utf-8")
 
-    # Screen-shareable audience guide must never leak internal governance IDs or backstage paths
+    # Screen-shareable audience guide must never leak internal governance IDs or outer-repo paths
     internal_leaks = ["ADR-", "090-tests", "030-template", "Last verified:"]
     for leak in internal_leaks:
         assert leak not in text, f"Internal leak '{leak}' found in audience guide {guide.name}"
 
-    # Verify progressive visual coverage: at least one Mermaid diagram per top-level section
+    # Verify visual coverage: at least one Mermaid diagram per top-level section
     mermaid_blocks = re.findall(r"```mermaid\b", text)
     assert len(mermaid_blocks) >= 5, f"Expected >=5 Mermaid diagrams in {guide.name}, found {len(mermaid_blocks)}"
 
     # Orientation + Section 1 must stay accessible to non-technical stakeholders
     parts = text.split("\n## 2.", 1)
-    assert len(parts) == 2, f"Expected progressive engineering boundary (`## 2.`) in {guide.name}"
+    assert len(parts) == 2, f"Expected engineering section boundary (`## 2.`) in {guide.name}"
     opening_lower = parts[0].lower()
     for jargon in ["git worktree", "tsc --noemit", "vite build", "pytest", "node_modules"]:
         assert jargon not in opening_lower, (

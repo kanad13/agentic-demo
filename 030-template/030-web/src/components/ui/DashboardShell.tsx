@@ -15,7 +15,7 @@ export interface DashboardShellProps {
 
 /**
  * Shared top navigation chrome and responsive canvas so all three parallel
- * dashboards appear visually unified side-by-side.
+ * dashboards share a consistent layout side-by-side.
  */
 export function DashboardShell({
   title,
