@@ -1,22 +1,23 @@
 # Agentic AI Team Demo
 
-A harness-agnostic demo kit that shows data engineers and frontend developers how an orchestrator agent coordinates one Data Engineering (DE) subagent and three parallel Frontend (FE) subagents across Git worktrees in 3–5 minutes.
+A harness-agnostic demo kit for mixed enterprise audiences—business stakeholders, data engineers, and frontend developers—showing how engineer-led agentic workflows turn broken migration data into three live, audited dashboards in 3–5 minutes.
 
 ## Scope Boundaries
 
 | Owned | Out of Scope |
 | :--- | :--- |
-| Demo objective, presenter runbook, and harness-agnostic live prompt | Agent-harness-specific plugins, proprietary MCP configs, or vendor SDK lock-in |
+| Business story, engineering architecture diagrams, presenter runbook, and harness-agnostic live prompt | Agent-harness-specific plugins, proprietary MCP configs, or vendor SDK lock-in |
 | Deterministic e-commerce dirty-data generator with documented seeded defects | Live production databases, external APIs, or cloud warehouse credentials |
 | Cohesive React + TypeScript + Tailwind + Recharts dashboard shell and UI spec | Complex backend microservices, user authentication, or production deployment pipelines |
 | Materialization, reset, and verification scripts producing a standalone Git repo (`demo-repo/`) | Tracking `demo-repo/` inside this repository's Git tree |
 
 ## Start Here
 
-- **Present to your team (Mermaid diagrams):** [020-playbook/010-audience-overview.md](020-playbook/010-audience-overview.md)
-- **Copy the live demo prompt:** [020-playbook/020-live-prompt.md](020-playbook/020-live-prompt.md)
-- **Follow the presenter runbook:** [020-playbook/030-presenter-runbook.md](020-playbook/030-presenter-runbook.md)
-- **Review internal design criteria:** [020-playbook/040-design-objective.md](020-playbook/040-design-objective.md)
+- **Present the enterprise story (for everyone):** [020-playbook/010-business-overview.md](020-playbook/010-business-overview.md)
+- **Go under the hood (for DE & FE teams):** [020-playbook/020-technical-architecture.md](020-playbook/020-technical-architecture.md)
+- **Copy the live demo prompt:** [020-playbook/030-live-prompt.md](020-playbook/030-live-prompt.md)
+- **Follow the presenter runbook:** [020-playbook/040-presenter-runbook.md](020-playbook/040-presenter-runbook.md)
+- **Review internal design criteria:** [020-playbook/050-design-objective.md](020-playbook/050-design-objective.md)
 - **Check active plan and decisions:** [010-docs/010-plan.md](010-docs/010-plan.md) and [010-docs/020-decisions.md](010-docs/020-decisions.md)
 - **Run verification suite:** [090-tests/README.md](090-tests/README.md)
 

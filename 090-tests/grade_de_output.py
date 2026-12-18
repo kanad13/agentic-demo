@@ -18,6 +18,19 @@ GEN_SCRIPT = OUTER_ROOT / "030-template" / "020-data" / "generate_raw_data.py"
 
 
 def grade(demo_dir: Path) -> int:
+    """Validate Data Engineering outputs in `demo_dir` against seeded expectations.
+
+    Regenerates the ground-truth manifest in an isolated temporary directory so
+    grading never leaves answer keys inside `demo_dir`.
+
+    Args:
+        demo_dir: Path to the materialized `demo-repo` root.
+
+    Returns:
+        Exit code `0` when every count, accounting identity, canonical domain,
+        TypeScript contract symbol, and raw-data immutability check passes;
+        `1` otherwise.
+    """
     data_dir = demo_dir / "web" / "public" / "data"
     contract_file = demo_dir / "web" / "src" / "types" / "dataContract.ts"
 

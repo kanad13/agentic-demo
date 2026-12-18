@@ -3,10 +3,11 @@
 
 Verifies:
 1. Project-scaffolding invariants (numbering, paired README.md + AGENTS.md, portable relative links).
-2. Harness-agnostic purity inside `030-template/` and `020-playbook/020-live-prompt.md`.
-3. Actual presence of all 10 seeded dirty-data defect classes in raw CSV/JSON outputs.
-4. Materialized `demo-repo/` health (standalone Git repo, demo-start tag, Python venv, Node build).
-5. End-to-end worktree creation, node_modules symlink, and `reset_demo_repo.sh` cleanup lifecycle.
+2. Harness-agnostic purity inside `030-template/` and `020-playbook/030-live-prompt.md`.
+3. Audience-guide purity (no internal governance IDs in screen-share docs; no low-level CLI jargon in `010-business-overview.md`).
+4. Actual presence of all 10 seeded dirty-data defect classes in raw CSV/JSON outputs.
+5. Materialized `demo-repo/` health (standalone Git repo, demo-start tag, Python venv, Node build).
+6. End-to-end worktree creation, node_modules symlink, and `reset_demo_repo.sh` cleanup lifecycle.
 """
 
 from __future__ import annotations
@@ -110,12 +111,31 @@ def test_scaffolding_markdown_links_resolve() -> None:
 def test_no_harness_lockin_or_outer_leaks_in_template() -> None:
     forbidden = ["antigravity", "claude code", "cursor", "invoke_subagent", "/Users/", "030-template", "090-tests"]
     targets = list((TEMPLATE_DIR / "010-docs").glob("0*.md")) + [
-        OUTER_ROOT / "020-playbook" / "020-live-prompt.md",
+        OUTER_ROOT / "020-playbook" / "030-live-prompt.md",
     ]
     for path in targets:
         lower = path.read_text(encoding="utf-8").lower()
         for token in forbidden:
             assert token.lower() not in lower, f"Found forbidden token '{token}' in {path.relative_to(OUTER_ROOT)}"
+
+
+def test_audience_guides_free_of_internal_leaks_and_jargon() -> None:
+    business = OUTER_ROOT / "020-playbook" / "010-business-overview.md"
+    technical = OUTER_ROOT / "020-playbook" / "020-technical-architecture.md"
+    assert business.is_file() and technical.is_file()
+
+    # Screen-shareable audience guides must never leak internal governance IDs or backstage paths
+    internal_leaks = ["ADR-", "090-tests", "030-template", "Last verified:"]
+    for doc in (business, technical):
+        text = doc.read_text(encoding="utf-8")
+        assert "```mermaid" in text, f"Expected verified Mermaid diagrams in {doc.name}"
+        for leak in internal_leaks:
+            assert leak not in text, f"Internal leak '{leak}' found in audience guide {doc.name}"
+
+    # Business overview must stay accessible to non-technical stakeholders
+    biz_lower = business.read_text(encoding="utf-8").lower()
+    for jargon in ["git worktree", "tsc --noemit", "vite build", "pytest", "node_modules"]:
+        assert jargon not in biz_lower, f"Low-level engineering jargon '{jargon}' found in {business.name}"
 
 
 def test_seeded_defects_present_in_generated_raw_data(tmp_path: Path) -> None:

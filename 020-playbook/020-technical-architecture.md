@@ -1,5 +1,7 @@
 # How Multi-Agent Engineering Works: Live Demo Guide
 
+> Looking for the non-technical enterprise story, stakeholder view rationale, and governance overview first? Start with [010-business-overview.md](010-business-overview.md).
+
 Single-turn AI chat writes isolated code snippets and stops there. An agentic workflow closes the loop: it inspects real files, writes code, runs compilers and tests, repairs failures automatically, and hands verified outputs across specialized subagents.
 
 In this live demo, one orchestrator transforms a corrupted e-commerce data export (`orders.csv`, `customers.csv`, `products.json`) into three live React dashboards on separate ports (`5174`, `5175`, `5176`) in under five minutes.

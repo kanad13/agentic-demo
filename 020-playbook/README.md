@@ -2,19 +2,20 @@
 
 ## Purpose
 
-Contains the screen-shareable audience overview, harness-agnostic live prompt, presenter switch-back runbook, and internal design objective for the 1-DE + 3-FE multi-agent showcase.
+Contains the two screen-shareable audience guides (business story and engineering architecture), the harness-agnostic live prompt, the presenter switch-back runbook, and the internal design objective.
 
 ## Start Here
 
-Present [010-audience-overview.md](010-audience-overview.md) to the room while running [020-live-prompt.md](020-live-prompt.md) following the choreography in [030-presenter-runbook.md](030-presenter-runbook.md).
+Open [010-business-overview.md](010-business-overview.md) for the whole room first, step into [020-technical-architecture.md](020-technical-architecture.md) for engineers, run [030-live-prompt.md](030-live-prompt.md), and pace the session with [040-presenter-runbook.md](040-presenter-runbook.md).
 
 ## Contents
 
 - [AGENTS.md](AGENTS.md) — Scope guard and authoring rules for playbook documents.
-- [010-audience-overview.md](010-audience-overview.md) — Screen-shareable visual overview with verified Mermaid diagrams covering subagent spawning, orchestration sequence, Git worktrees, verification gates, and context engineering.
-- [020-live-prompt.md](020-live-prompt.md) — Ready-to-paste, harness-agnostic prompt for the live demo session.
-- [030-presenter-runbook.md](030-presenter-runbook.md) — Launch-first switch-back choreography, talking points, Q&A answers, and recovery steps.
-- [040-design-objective.md](040-design-objective.md) — Internal rationale, skepticism table, pre-scaffolding trade-offs, and dry-run acceptance criteria.
+- [010-business-overview.md](010-business-overview.md) — Jargon-free enterprise story with 5 verified Mermaid diagrams for leadership, product, operations, and engineers.
+- [020-technical-architecture.md](020-technical-architecture.md) — Engineering deep dive with 7 verified Mermaid diagrams covering subagent spawning, orchestration sequence, Git worktrees, verification gates, and context engineering.
+- [030-live-prompt.md](030-live-prompt.md) — Ready-to-paste, harness-agnostic prompt for the live demo session.
+- [040-presenter-runbook.md](040-presenter-runbook.md) — Launch-first switch-back choreography across business slides, engineering diagrams, harness logs, Git worktrees, and live dashboards.
+- [050-design-objective.md](050-design-objective.md) — Internal rationale, role skepticism table, pre-scaffolding trade-offs, and dry-run acceptance criteria.
 
 ## Navigation
 

@@ -2,7 +2,7 @@
 
 ## Project Context
 
-- **Audience:** Data engineers and frontend developers evaluating how agentic workflows operate beyond single-turn chat.
+- **Audience:** Mixed enterprise room—non-technical business stakeholders (product, operations, leadership) alongside data engineers and frontend developers evaluating engineer-led agentic delivery.
 - **Target runtime:** Live end-to-end execution completes in 3–5 minutes from a clean repository baseline.
 - **Harness portability:** The demo repository and live prompt work across coding-agent harnesses (Antigravity, Claude Code, Codex, Cursor, Gemini CLI) without vendor-specific plugins.
 - **Local toolchain:** macOS environment with `git`, `node` + `npm`, and `uv` managing Python 3.12 virtual environments (`pandas` + `pytest`).
